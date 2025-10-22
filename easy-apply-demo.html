@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinkedIn Easy Apply Demo</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f3f2ef;
+        }
+        
+        .job-card {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .job-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #0a66c2;
+            margin-bottom: 8px;
+        }
+        
+        .company-name {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 12px;
+        }
+        
+        .job-details {
+            color: #666;
+            margin-bottom: 16px;
+        }
+        
+        .easy-apply-btn {
+            background: #0a66c2;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 24px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .easy-apply-btn:hover {
+            background: #004182;
+        }
+        
+        .apply-form {
+            display: none;
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 20px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        }
+        
+        .form-group {
+            margin-bottom: 16px;
+        }
+        
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: #333;
+        }
+        
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        .form-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+        
+        .btn-primary {
+            background: #0a66c2;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        
+        .btn-secondary {
+            background: white;
+            color: #0a66c2;
+            border: 1px solid #0a66c2;
+            padding: 12px 24px;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .demo-note {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 20px;
+            color: #856404;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🤖 LinkedIn Easy Apply Demo</h1>
+        <p>Test your Chrome Extension's Easy Apply functionality</p>
+    </div>
+    
+    <div class="demo-note">
+        <strong>📝 Instructions:</strong>
+        <br>1. Install your Chrome extension
+        <br>2. Click any "Easy Apply" button below
+        <br>3. Watch the extension automatically fill and submit the form
+        <br>4. Check the floating panel for real-time status updates
+    </div>
+
+    <!-- Job Card 1 -->
+    <div class="job-card">
+        <div class="job-title">Senior Software Engineer</div>
+        <div class="company-name">TechCorp Inc.</div>
+        <div class="job-details">
+            📍 San Francisco, CA (Remote) • 💰 $120k - $180k • ⏰ Posted 2 days ago
+            <br><br>
+            We're looking for a senior software engineer to join our growing team. 
+            Experience with React, Node.js, and AWS preferred.
+        </div>
+        <button class="easy-apply-btn" aria-label="Easy Apply to Senior Software Engineer at TechCorp Inc." 
+                data-control-name="easy_apply_button" onclick="showApplyForm(1)">
+            Easy Apply
+        </button>
+    </div>
+
+    <!-- Job Card 2 -->
+    <div class="job-card">
+        <div class="job-title">Frontend Developer</div>
+        <div class="company-name">StartupXYZ</div>
+        <div class="job-details">
+            📍 New York, NY • 💰 $80k - $120k • ⏰ Posted 1 week ago
+            <br><br>
+            Join our dynamic startup as a frontend developer. Work with modern technologies 
+            and help build the next generation of web applications.
+        </div>
+        <button class="easy-apply-btn" aria-label="Easy Apply to Frontend Developer at StartupXYZ"
+                data-control-name="easy_apply_button" onclick="showApplyForm(2)">
+            Easy Apply
+        </button>
+    </div>
+
+    <!-- Job Card 3 -->
+    <div class="job-card">
+        <div class="job-title">Full Stack Developer</div>
+        <div class="company-name">InnovateLab</div>
+        <div class="job-details">
+            📍 Austin, TX (Hybrid) • 💰 $100k - $150k • ⏰ Posted 3 days ago
+            <br><br>
+            Looking for a full-stack developer with experience in both frontend and backend 
+            technologies. Great opportunity for career growth.
+        </div>
+        <button class="easy-apply-btn" aria-label="Easy Apply to Full Stack Developer at InnovateLab"
+                data-control-name="easy_apply_button" onclick="showApplyForm(3)">
+            Easy Apply
+        </button>
+    </div>
+
+    <!-- Application Form Modal -->
+    <div id="apply-form" class="apply-form">
+        <h3>📝 Easy Apply - <span id="job-title-form"></span></h3>
+        
+        <div class="form-group">
+            <label for="full-name">Full Name *</label>
+            <input type="text" id="full-name" name="fullName" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="email">Email Address *</label>
+            <input type="email" id="email" name="email" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone">
+        </div>
+        
+        <div class="form-group">
+            <label for="location">Location</label>
+            <input type="text" id="location" name="location" placeholder="City, State">
+        </div>
+        
+        <div class="form-group">
+            <label for="experience">Years of Experience</label>
+            <input type="number" id="experience" name="experience" min="0" max="50">
+        </div>
+        
+        <div class="form-group">
+            <label for="salary">Expected Salary</label>
+            <input type="text" id="salary" name="salary" placeholder="e.g., $120,000">
+        </div>
+        
+        <div class="form-group">
+            <label for="cover-letter">Cover Letter</label>
+            <textarea id="cover-letter" name="coverLetter" 
+                     placeholder="Tell us why you're interested in this position..."></textarea>
+        </div>
+        
+        <div class="form-group">
+            <label for="work-authorization">Work Authorization</label>
+            <select id="work-authorization" name="workAuthorization">
+                <option value="">Select...</option>
+                <option value="us-citizen">US Citizen</option>
+                <option value="permanent-resident">Permanent Resident</option>
+                <option value="h1b">H1B Visa</option>
+                <option value="opt">F1 OPT</option>
+                <option value="requires-sponsorship">Requires Sponsorship</option>
+            </select>
+        </div>
+        
+        <div class="form-group">
+            <label>
+                <input type="checkbox" name="remoteWork"> 
+                I'm interested in remote work opportunities
+            </label>
+        </div>
+        
+        <div class="form-actions">
+            <button type="button" class="btn-secondary" onclick="closeApplyForm()">Cancel</button>
+            <button type="submit" class="btn-primary" onclick="submitApplication()">Submit Application</button>
+        </div>
+    </div>
+
+    <script>
+        const jobTitles = {
+            1: "Senior Software Engineer at TechCorp Inc.",
+            2: "Frontend Developer at StartupXYZ", 
+            3: "Full Stack Developer at InnovateLab"
+        };
+
+        function showApplyForm(jobId) {
+            const form = document.getElementById('apply-form');
+            const titleSpan = document.getElementById('job-title-form');
+            
+            titleSpan.textContent = jobTitles[jobId];
+            form.style.display = 'block';
+            form.scrollIntoView({ behavior: 'smooth' });
+            
+            // Simulate LinkedIn's modal behavior
+            setTimeout(() => {
+                console.log('🤖 Easy Apply form opened for job:', jobTitles[jobId]);
+            }, 100);
+        }
+
+        function closeApplyForm() {
+            document.getElementById('apply-form').style.display = 'none';
+        }
+
+        function submitApplication() {
+            // Simulate form submission
+            alert('✅ Application submitted successfully!');
+            closeApplyForm();
+        }
+
+        // Add some dynamic behavior to make it more realistic
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🔗 LinkedIn Easy Apply Demo page loaded');
+            console.log('🤖 Your Chrome Extension should detect Easy Apply buttons on this page');
+            
+            // Simulate page updates (like LinkedIn does)
+            setTimeout(() => {
+                console.log('📊 Page content updated - extension should re-scan for buttons');
+            }, 2000);
+        });
+    </script>
+</body>
+</html>

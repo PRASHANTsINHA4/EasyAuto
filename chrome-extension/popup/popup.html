@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            width: 420px;
+            max-height: 600px;
+            overflow-y: auto;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #0a66c2, #004182);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .header h2 {
+            font-size: 18px;
+            margin-bottom: 4px;
+        }
+
+        .header p {
+            font-size: 12px;
+            opacity: 0.9;
+        }
+
+        .tabs {
+            display: flex;
+            border-bottom: 2px solid #e5e7eb;
+            background: white;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 12px;
+            text-align: center;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            font-size: 13px;
+            font-weight: 600;
+            color: #6b7280;
+            transition: all 0.2s;
+        }
+
+        .tab.active {
+            color: #0a66c2;
+            border-bottom-color: #0a66c2;
+            background: #f0f8ff;
+        }
+
+        .content {
+            padding: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 6px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 13px;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #0a66c2;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 60px;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #0a66c2, #004182);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(10, 102, 194, 0.3);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+        }
+
+        .btn-success:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+        }
+
+        .section-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #0a66c2;
+            margin: 20px 0 12px 0;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #e5e7eb;
+        }
+
+        .tip {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 8px;
+            padding: 12px;
+            margin: 16px 0;
+            font-size: 12px;
+            color: #856404;
+        }
+
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            padding: 10px;
+            border-radius: 6px;
+            margin: 10px 0;
+            font-size: 13px;
+            font-weight: 600;
+            display: none;
+        }
+
+        /* Toggle Switch Styles */
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 24px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .4s;
+        }
+
+        input:checked+.slider {
+            background-color: #10b981;
+        }
+
+        input:checked+.slider:before {
+            transform: translateX(26px);
+        }
+
+        .slider.round {
+            border-radius: 24px;
+        }
+
+        .slider.round:before {
+            border-radius: 50%;
+        }
+
+        /* Checkbox Container Styles */
+        .checkbox-container {
+            display: block;
+            position: relative;
+            padding-left: 30px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            font-size: 13px;
+            user-select: none;
+        }
+
+        .checkbox-container input {
+            position: absolute;
+            opacity: 0;
+            cursor: pointer;
+            height: 0;
+            width: 0;
+        }
+
+        .checkmark {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 18px;
+            width: 18px;
+            background-color: #eee;
+            border-radius: 4px;
+            border: 2px solid #ddd;
+        }
+
+        .checkbox-container:hover input~.checkmark {
+            background-color: #ccc;
+        }
+
+        .checkbox-container input:checked~.checkmark {
+            background-color: #0a66c2;
+            border-color: #0a66c2;
+        }
+
+        .checkmark:after {
+            content: "";
+            position: absolute;
+            display: none;
+        }
+
+        .checkbox-container input:checked~.checkmark:after {
+            display: block;
+        }
+
+        .checkbox-container .checkmark:after {
+            left: 5px;
+            top: 2px;
+            width: 4px;
+            height: 8px;
+            border: solid white;
+            border-width: 0 2px 2px 0;
+            transform: rotate(45deg);
+        }
+
+        /* Form Control Styles */
+        .form-control {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 13px;
+            font-family: inherit;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #0a66c2;
+        }
+
+        /* Danger Button */
+        .btn-danger {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+        }
+
+        /* Disabled Button */
+        .btn:disabled {
+            background: #9ca3af;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn:disabled:hover {
+            transform: none;
+            box-shadow: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="header">
+        <h2>⚡ Smart Autofill Settings</h2>
+        <p>Configure your profile and common answers</p>
+    </div>
+
+    <div class="tabs">
+        <div class="tab active" data-tab="profile">👤 Profile</div>
+        <div class="tab" data-tab="naukri">🇮🇳 Naukri</div>
+        <div class="tab" data-tab="answers">💬 Answers</div>
+        <div class="tab" data-tab="autoapply">🤖 Auto Apply</div>
+        <div class="tab" data-tab="actions">🚀 Actions</div>
+    </div>
+
+    <div class="content">
+        <div id="success-message" class="success-message"></div>
+
+        <!-- Profile Tab -->
+        <div id="profile-tab" class="tab-content">
+            <div class="section-title">📋 Basic Information</div>
+
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" id="fullName" placeholder="John Doe">
+            </div>
+
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="email" placeholder="john@example.com">
+            </div>
+
+            <div class="form-group">
+                <label>Phone</label>
+                <input type="tel" id="phone" placeholder="+1 (555) 123-4567">
+            </div>
+
+            <div class="section-title">📍 Location</div>
+
+            <div class="form-group">
+                <label>Address</label>
+                <input type="text" id="address" placeholder="123 Main St">
+            </div>
+
+            <div class="form-group">
+                <label>City</label>
+                <input type="text" id="city" placeholder="San Francisco">
+            </div>
+
+            <div class="form-group">
+                <label>State/Province</label>
+                <input type="text" id="state" placeholder="CA">
+            </div>
+
+            <div class="form-group">
+                <label>Zip/Postal Code</label>
+                <input type="text" id="zipCode" placeholder="94102">
+            </div>
+
+            <div class="form-group">
+                <label>Country</label>
+                <input type="text" id="country" placeholder="United States">
+            </div>
+
+            <div class="section-title">🔗 Links</div>
+
+            <div class="form-group">
+                <label>LinkedIn URL</label>
+                <input type="url" id="linkedinUrl" placeholder="https://linkedin.com/in/johndoe">
+            </div>
+
+            <div class="form-group">
+                <label>Portfolio URL</label>
+                <input type="url" id="portfolioUrl" placeholder="https://johndoe.com">
+            </div>
+
+            <div class="form-group">
+                <label>GitHub URL</label>
+                <input type="url" id="githubUrl" placeholder="https://github.com/johndoe">
+            </div>
+
+            <button class="btn btn-primary" id="saveProfile">💾 Save Profile</button>
+        </div>
+
+        <!-- Answers Tab -->
+        <div id="answers-tab" class="tab-content" style="display: none;">
+            <div class="tip">
+                💡 These answers will auto-fill common application questions
+            </div>
+
+            <div class="form-group">
+                <label>Work Authorization</label>
+                <input type="text" id="workAuthorization" placeholder="Yes, I am authorized to work">
+            </div>
+
+            <div class="form-group">
+                <label>Sponsorship</label>
+                <input type="text" id="sponsorship" placeholder="No, I do not require sponsorship">
+            </div>
+
+            <div class="form-group">
+                <label>Willing to Relocate?</label>
+                <input type="text" id="relocation" placeholder="Yes, I am willing to relocate">
+            </div>
+
+            <div class="form-group">
+                <label>Remote Work</label>
+                <input type="text" id="remoteWork" placeholder="Yes, I am open to remote work">
+            </div>
+
+            <div class="form-group">
+                <label>Start Date Availability</label>
+                <input type="text" id="startDate" placeholder="I can start within 2 weeks">
+            </div>
+
+            <div class="form-group">
+                <label>Notice Period</label>
+                <input type="text" id="noticePeriod" placeholder="2 weeks">
+            </div>
+
+            <div class="form-group">
+                <label>Desired Salary</label>
+                <input type="text" id="salary" placeholder="$120,000">
+            </div>
+
+            <div class="form-group">
+                <label>Why Interested? (Template)</label>
+                <textarea id="whyInterested" placeholder="I am passionate about..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Cover Letter (Default)</label>
+                <textarea id="coverLetter" placeholder="Your default cover letter text..."></textarea>
+            </div>
+
+            <button class="btn btn-primary" id="saveAnswers">💾 Save Answers</button>
+        </div>
+
+        <!-- Naukri Tab -->
+        <div id="naukri-tab" class="tab-content" style="display: none;">
+            <div class="tip">
+                🇮🇳 India-specific fields for Naukri.com applications
+            </div>
+
+            <div class="section-title">💼 Current Job Details</div>
+
+            <div class="form-group">
+                <label>Current Designation</label>
+                <input type="text" id="currentDesignation" placeholder="Senior Software Engineer">
+            </div>
+
+            <div class="form-group">
+                <label>Current Company</label>
+                <input type="text" id="currentCompany" placeholder="TCS, Infosys, etc.">
+            </div>
+
+            <div class="form-group">
+                <label>Current Salary (LPA)</label>
+                <input type="text" id="currentSalary" placeholder="12 LPA">
+            </div>
+
+            <div class="form-group">
+                <label>Expected Salary (LPA)</label>
+                <input type="text" id="expectedSalary" placeholder="15 LPA">
+            </div>
+
+            <div class="form-group">
+                <label>Total Experience</label>
+                <input type="text" id="totalExperience" placeholder="5 years 6 months">
+            </div>
+
+            <div class="form-group">
+                <label>Notice Period</label>
+                <input type="text" id="noticePeriodNaukri" placeholder="15 days / 1 month / Immediate">
+            </div>
+
+            <div class="section-title">📍 Location Preferences</div>
+
+            <div class="form-group">
+                <label>Current Location</label>
+                <input type="text" id="currentLocation" placeholder="Bangalore, Mumbai, Pune, etc.">
+            </div>
+
+            <div class="form-group">
+                <label>Preferred Location</label>
+                <input type="text" id="preferredLocation" placeholder="Bangalore, Hyderabad">
+            </div>
+
+            <div class="section-title">💡 Skills & Education</div>
+
+            <div class="form-group">
+                <label>Key Skills</label>
+                <textarea id="keySkills" placeholder="Java, Python, React, AWS, etc."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Highest Education</label>
+                <input type="text" id="education" placeholder="B.Tech in Computer Science">
+            </div>
+
+            <div class="section-title">📋 Documents (Optional)</div>
+
+            <div class="form-group">
+                <label>PAN Card Number</label>
+                <input type="text" id="panCard" placeholder="ABCDE1234F">
+            </div>
+
+            <div class="form-group">
+                <label>Passport Number</label>
+                <input type="text" id="passportNumber" placeholder="Leave blank if not applicable">
+            </div>
+
+            <div class="section-title">🏠 Personal Details</div>
+
+            <div class="form-group">
+                <label>Date of Birth</label>
+                <input type="text" id="dateOfBirth" placeholder="DD/MM/YYYY">
+            </div>
+
+            <div class="form-group">
+                <label>Marital Status</label>
+                <input type="text" id="maritalStatus" placeholder="Single / Married">
+            </div>
+
+            <div class="form-group">
+                <label>Languages Known</label>
+                <input type="text" id="languagesKnown" placeholder="English, Hindi, Tamil">
+            </div>
+
+            <div class="form-group">
+                <label>Permanent Address</label>
+                <textarea id="permanentAddress" placeholder="Your permanent address in India"></textarea>
+            </div>
+
+            <button class="btn btn-primary" id="saveNaukriProfile">💾 Save Naukri Profile</button>
+        </div>
+
+        <!-- Actions Tab -->
+        <div id="actions-tab" class="tab-content" style="display: none;">
+            <div class="tip">
+                🚀 Quick actions for the current page
+            </div>
+
+            <button class="btn btn-success" id="autofillNow">⚡ Autofill Current Page</button>
+            <button class="btn btn-primary" id="scanForm">🔍 Scan Form Fields</button>
+            <button class="btn btn-primary" id="openDashboard">📊 Open Dashboard</button>
+
+            <div class="section-title">📊 Statistics</div>
+            <div style="background: #f3f4f6; padding: 16px; border-radius: 8px; margin-top: 12px;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                    <span style="font-size: 13px; color: #666;">Forms Autofilled:</span>
+                    <span style="font-size: 13px; font-weight: bold;" id="formsCount">0</span>
+                </div>
+                <div style="display: flex; justify-content: space-between;">
+                    <span style="font-size: 13px; color: #666;">Fields Filled:</span>
+                    <span style="font-size: 13px; font-weight: bold;" id="fieldsCount">0</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Auto Apply Tab -->
+        <div id="auto-apply-tab" class="tab-content" style="display: none;">
+            <div class="tip">
+                🤖 Automated job application with AI-powered form filling
+            </div>
+
+            <!-- Auto Apply Status -->
+            <div class="section-title">⚡ Auto Apply Status</div>
+            <div style="background: #f3f4f6; padding: 16px; border-radius: 8px; margin-bottom: 16px;">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <span style="font-size: 13px; color: #666;">Auto Apply:</span>
+                    <label class="switch">
+                        <input type="checkbox" id="autoApplyEnabled">
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+                <div id="autoApplyStatus" style="font-size: 12px; color: #666; margin-top: 8px;">
+                    Disabled - Enable to start auto-applying
+                </div>
+            </div>
+
+            <!-- Daily Limits -->
+            <div class="section-title">📊 Daily Limits</div>
+            <div class="form-group">
+                <label>Maximum Applications per Day:</label>
+                <select id="dailyLimit" class="form-control">
+                    <option value="10">10 applications</option>
+                    <option value="25" selected>25 applications</option>
+                    <option value="50">50 applications</option>
+                    <option value="100">100 applications</option>
+                    <option value="0">Unlimited</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Delay Between Applications (seconds):</label>
+                <select id="applyDelay" class="form-control">
+                    <option value="3">3 seconds</option>
+                    <option value="5" selected>5 seconds</option>
+                    <option value="10">10 seconds</option>
+                    <option value="15">15 seconds</option>
+                    <option value="30">30 seconds</option>
+                </select>
+            </div>
+
+            <!-- AI Settings -->
+            <div class="section-title">🧠 AI Configuration</div>
+            <div class="form-group">
+                <label class="checkbox-container">
+                    <input type="checkbox" id="useAiCoverLetter" checked>
+                    <span class="checkmark"></span>
+                    Generate AI Cover Letters
+                </label>
+            </div>
+
+            <div class="form-group">
+                <label class="checkbox-container">
+                    <input type="checkbox" id="skipManualReview" checked>
+                    <span class="checkmark"></span>
+                    Skip Manual Review (Auto-Submit)
+                </label>
+            </div>
+
+            <div class="form-group">
+                <label class="checkbox-container">
+                    <input type="checkbox" id="smartFiltering">
+                    <span class="checkmark"></span>
+                    Smart Job Filtering
+                </label>
+            </div>
+
+            <!-- Application Preferences -->
+            <div class="section-title">⚙️ Application Preferences</div>
+            <div class="form-group">
+                <label>Priority Keywords (comma-separated):</label>
+                <textarea id="priorityKeywords" class="form-control" rows="2"
+                    placeholder="remote, senior, software engineer, full-stack"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Exclude Keywords (comma-separated):</label>
+                <textarea id="excludeKeywords" class="form-control" rows="2"
+                    placeholder="internship, unpaid, contract"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Minimum Salary (optional):</label>
+                <input type="number" id="minSalary" class="form-control" placeholder="80000">
+            </div>
+
+            <!-- Statistics -->
+            <div class="section-title">📈 Today's Statistics</div>
+            <div style="background: #f3f4f6; padding: 16px; border-radius: 8px; margin-bottom: 16px;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                    <span style="font-size: 13px; color: #666;">Applications Sent:</span>
+                    <span style="font-size: 13px; font-weight: bold;" id="todayApplications">0</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                    <span style="font-size: 13px; color: #666;">Success Rate:</span>
+                    <span style="font-size: 13px; font-weight: bold;" id="successRate">0%</span>
+                </div>
+                <div style="display: flex; justify-content: space-between;">
+                    <span style="font-size: 13px; color: #666;">Remaining Today:</span>
+                    <span style="font-size: 13px; font-weight: bold;" id="remainingToday">25</span>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <button class="btn btn-success" id="startAutoApply" disabled>🚀 Start Auto Apply</button>
+            <button class="btn btn-danger" id="stopAutoApply" style="display: none;">⏹️ Stop Auto Apply</button>
+            <button class="btn btn-primary" id="saveAutoApplySettings">💾 Save Settings</button>
+        </div>
+    </div>
+
+
+    <script src="popup.js"></script>
+</body>
+
+</html>
